@@ -17,7 +17,8 @@ public final class Expense {
 	private final LocalDateTime createdAt;
 	private final String description;
 
-	public Expense(String id, BigDecimal amount, String category, LocalDate date, LocalDateTime createdAt, String description) {
+	@JsonCreator
+	public Expense(@JsonProperty("id") String id, @JsonProperty("amount") BigDecimal amount,@JsonProperty("category") String category, @JsonProperty("date") LocalDate date, @JsonProperty("createdAt") LocalDateTime createdAt, @JsonProperty("description") String description) {
 		this.id = requireNonBlank(id, "ID");
 		this.amount = requirePositive(amount, "Amount");
 		this.category = requireNonBlank(category, "Category").toLowerCase(Locale.ROOT);
@@ -72,5 +73,34 @@ public final class Expense {
 			throw new IllegalArgumentException(fieldName + " must be greater than zero!");
 		}
 		return value;
+	}
+
+	@Override
+	public boolean equals(Object o){
+		if(this==o){
+			return true;
+		}
+		if(o==null || getClass()!=o.getClass()){
+			return false;
+		}
+		Expense e = (Expense) o;
+		return id.equals(e.id);
+	}
+
+	@Override
+	public int hashCode(){
+		return Objects.hash(id);
+	}
+
+	@Override
+	public String toString() {
+		return "Expense{" +
+				"id='" + id + '\'' +
+				", amount=" + amount +
+				", category='" + category + '\'' +
+				", date=" + date +
+				", createdAt=" + createdAt +
+				", description='" + description + '\'' +
+				'}';
 	}
 }
