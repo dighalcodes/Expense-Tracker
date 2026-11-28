@@ -8,7 +8,7 @@
     <artifactId>ExpenseTracker</artifactId>
     <version>1.0-SNAPSHOT</version>
     <dependencies>
-        <!-- Source: https://mvnrepository.com/artifact/info.picocli/picocli -->
+  <!-- Source: https://mvnrepository.com/artifact/info.picocli/picocli -->
         <dependency>
             <groupId>info.picocli</groupId>
             <artifactId>picocli</artifactId>
