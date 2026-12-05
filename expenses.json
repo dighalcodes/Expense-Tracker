@@ -1,0 +1,29 @@
+[ {
+  "id" : "f2ef191",
+  "amount" : 20.50,
+  "category" : "food",
+  "date" : "29-11-2026",
+  "createdAt" : "2026-11-29T17:38:24.6885002",
+  "description" : "Lunch at cafe"
+}, {
+  "id" : "cefcfbb",
+  "amount" : 15,
+  "category" : "travel",
+  "date" : "29-11-2026",
+  "createdAt" : "2026-11-29T17:39:02.547134",
+  "description" : null
+}, {
+  "id" : "de5a87e",
+  "amount" : 5,
+  "category" : "food",
+  "date" : "29-11-2026",
+  "createdAt" : "2026-11-29T17:40:48.13307",
+  "description" : null
+}, {
+  "id" : "95c9798",
+  "amount" : 5,
+  "category" : "mountain",
+  "date" : "29-11-2026",
+  "createdAt" : "2026-11-29T17:42:25.3313958",
+  "description" : null
+} ]

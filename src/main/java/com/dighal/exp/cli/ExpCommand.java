@@ -12,19 +12,21 @@ import picocli.CommandLine.Spec;
  * When run without a subcommand, it prints the help/usage text.
  * Standard -h/--help and -V/--version options are provided by Picocli.
  */
-@Command(name = "exp",
-		mixinStandardHelpOptions = true,
-		version = "1.0.0",
-		description = "Track and manage your expenses from the command line")
+@Command(name = "exp", mixinStandardHelpOptions = true, version = "1.0.0", description = "Track and manage your expenses from the command line", subcommands = {
+		AddCommand.class, CategoriesCommand.class } )
 
 public class ExpCommand implements Callable<Integer> {
-	/** Injected by Picocli; gives this command access to its own CommandLine/usage info. */
+	/**
+	 * Injected by Picocli; gives this command access to its own CommandLine/usage
+	 * info.
+	 */
 	private @Spec CommandSpec spec;
-/**
- * Runs when "exp" is invoked with no subcommand.
- *
- * @return exit code 0 (success) after printing usage help
- */
+
+	/**
+	 * Runs when "exp" is invoked with no subcommand.
+	 *
+	 * @return exit code 0 (success) after printing usage help
+	 */
 	@Override
 	public Integer call() {
 		spec.commandLine().usage(System.out);
